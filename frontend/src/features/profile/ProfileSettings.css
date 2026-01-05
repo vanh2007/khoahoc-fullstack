@@ -1,0 +1,215 @@
+.profile-settings-page {
+    animation: fadeInUp 0.4s ease-out;
+    opacity: 1 !important;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0.5;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.4s ease-out;
+    opacity: 1 !important;
+}
+
+/* Avatar Card */
+.avatar-card {
+    text-align: center;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.avatar-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.avatar-wrapper {
+    position: relative;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.avatar-wrapper:hover {
+    transform: scale(1.05);
+}
+
+.user-avatar {
+    border: 4px solid #f0f0f0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.avatar-overlay {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, rgb(0, 86, 210) 0%, rgb(139, 92, 246) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    border: 3px solid white;
+    transition: transform 0.3s ease;
+}
+
+.avatar-wrapper:hover .avatar-overlay {
+    transform: scale(1.1);
+}
+
+.role-badge {
+    margin-top: 12px;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.role-badge[data-role="admin"] {
+    background: linear-gradient(135deg, #ff4d4f 0%, #cf1322 100%);
+    color: white;
+}
+
+.role-badge[data-role="instructor"] {
+    background: linear-gradient(135deg, rgb(0, 86, 210) 0%, rgb(139, 92, 246) 100%);
+    color: white;
+}
+
+.role-badge[data-role="student"] {
+    background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+    color: white;
+}
+
+.bio-text {
+    margin-top: 16px;
+    padding: 16px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    text-align: left;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Stats Card */
+.stats-card {
+    border-radius: 16px;
+}
+
+.stats-card .ant-statistic-title {
+    font-size: 13px;
+    color: #888;
+}
+
+.stats-card .ant-statistic-content {
+    font-size: 24px;
+    color: #333;
+}
+
+.stats-card .ant-statistic-content-prefix {
+    color: rgb(0, 86, 210);
+    margin-right: 8px;
+}
+
+/* Settings Card */
+.settings-card {
+    border-radius: 16px;
+    min-height: 500px;
+}
+
+.settings-card .ant-tabs-nav {
+    margin-bottom: 24px;
+}
+
+.settings-card .ant-tabs-tab {
+    padding: 12px 20px;
+    font-weight: 500;
+}
+
+.settings-card .ant-tabs-tab-active {
+    color: rgb(0, 86, 210) !important;
+}
+
+.settings-card .ant-tabs-ink-bar {
+    background: linear-gradient(135deg, rgb(0, 86, 210) 0%, rgb(139, 92, 246) 100%);
+}
+
+/* Form Styles */
+.profile-form,
+.password-form {
+    max-width: 600px;
+}
+
+.profile-form .ant-input,
+.profile-form .ant-input-password,
+.password-form .ant-input,
+.password-form .ant-input-password {
+    border-radius: 8px;
+}
+
+.profile-form .ant-input:focus,
+.profile-form .ant-input-password:focus,
+.password-form .ant-input:focus,
+.password-form .ant-input-password:focus {
+    border-color: rgb(0, 86, 210);
+    box-shadow: 0 0 0 2px rgba(0, 86, 210, 0.2);
+}
+
+.profile-form .ant-input-affix-wrapper,
+.password-form .ant-input-affix-wrapper {
+    border-radius: 8px;
+}
+
+.profile-form textarea.ant-input {
+    border-radius: 8px;
+}
+
+.save-btn {
+    background: linear-gradient(135deg, rgb(0, 86, 210) 0%, rgb(139, 92, 246) 100%);
+    border: none;
+    height: 44px;
+    padding: 0 32px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 86, 210, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .avatar-card,
+    .stats-card,
+    .settings-card {
+        border-radius: 12px;
+    }
+
+    .user-avatar {
+        width: 100px !important;
+        height: 100px !important;
+    }
+
+    .profile-form,
+    .password-form {
+        max-width: 100%;
+    }
+}

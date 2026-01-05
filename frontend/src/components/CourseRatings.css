@@ -1,0 +1,158 @@
+.course-ratings {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Summary Card */
+.ratings-summary-card {
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.ratings-summary {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.average-section {
+    text-align: center;
+    min-width: 120px;
+}
+
+.average-number {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(135deg, #fadb14 0%, #64748b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.distribution-section {
+    flex: 1;
+}
+
+.distribution-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.stars-label {
+    width: 40px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+}
+
+.distribution-row .ant-progress {
+    flex: 1;
+}
+
+.count-label {
+    width: 30px;
+    text-align: right;
+    font-size: 12px;
+    color: #888;
+}
+
+/* Rate Action Card */
+.rate-action-card {
+    border-radius: 12px;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #64748b08 0%, #47556908 100%);
+}
+
+.my-rating-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.rate-prompt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Ratings List */
+.ratings-list {
+    margin-top: 24px;
+}
+
+.ratings-list h5 {
+    margin-bottom: 16px;
+}
+
+.rating-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.rating-item:last-child {
+    border-bottom: none;
+}
+
+.rating-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.review-text {
+    margin-top: 8px;
+    margin-bottom: 8px !important;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Modal */
+.ant-modal .ant-rate {
+    transition: transform 0.2s ease;
+}
+
+.ant-modal .ant-rate:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .ratings-summary {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .average-section {
+        min-width: auto;
+    }
+
+    .my-rating-info,
+    .rate-prompt {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+
+
+
+

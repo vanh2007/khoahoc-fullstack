@@ -1,0 +1,16 @@
+# Thư mục thư viện của Frontend (cực nặng, không đẩy lên)
+frontend/node_modules/
+frontend/dist/
+
+# File rác của Python Backend
+backend/__pycache__/
+backend/venv/
+backend/*.pyc
+
+# File chứa mật khẩu/cấu hình riêng (Rất quan trọng để bảo mật)
+.env
+backend/.env
+
+# Các file rác của hệ điều hành
+.DS_Store
+Thumbs.db

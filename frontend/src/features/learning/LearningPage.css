@@ -1,0 +1,777 @@
+.learning-header {
+    width: 100%;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border-bottom: 1px solid rgba(0, 86, 210, 0.1);
+}
+
+.learning-header .ant-btn {
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.learning-header .ant-btn:hover {
+    background: rgba(0, 86, 210, 0.1);
+    transform: translateY(-1px);
+}
+
+.learning-page {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.learning-page .ant-layout {
+    width: 100%;
+    background: transparent;
+}
+
+.learning-page .ant-layout-header {
+    width: 100%;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.learning-page::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(0, 86, 210, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 20%, rgba(82, 196, 26, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: pulse 8s ease-in-out infinite;
+}
+
+.learning-page::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Ensure content is above pseudo-elements */
+.learning-content {
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+.learning-content>* {
+    position: relative !important;
+    z-index: 11 !important;
+}
+
+.learning-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    gap: 16px;
+}
+
+/* Sidebar */
+.learning-sidebar {
+    height: 100%;
+    z-index: 50;
+    box-shadow: 4px 0 30px rgba(0, 86, 210, 0.15);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 249, 250, 0.98) 100%);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(0, 86, 210, 0.1);
+}
+
+.sidebar-content {
+    height: 100%;
+    overflow-y: auto;
+    padding-bottom: 60px;
+}
+
+.sidebar-header {
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.back-btn {
+    color: #666;
+}
+
+.course-progress-section {
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 249, 250, 0.95) 100%);
+    border-radius: 16px;
+    margin: 16px;
+    box-shadow: 0 8px 24px rgba(0, 86, 210, 0.12);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: slideDown 0.6s ease-out;
+    border: 1px solid rgba(0, 86, 210, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.course-progress-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, rgb(0, 86, 210) 0%, rgb(139, 92, 246) 100%);
+}
+
+.progress-header {
+    margin-bottom: 16px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.progress-circle-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    animation: scaleIn 0.6s ease-out;
+}
+
+.progress-circle-wrapper {
+    position: relative;
+    animation: rotate 2s linear infinite;
+    animation-play-state: paused;
+}
+
+.progress-circle-wrapper:hover {
+    animation-play-state: running;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animated-progress .ant-progress-circle-path {
+    transition: stroke-dashoffset 0.6s ease-in-out;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%);
+    border: 1px solid rgba(0, 86, 210, 0.1);
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeInUp 0.5s ease-out;
+    animation-fill-mode: both;
+}
+
+.stat-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.stat-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 86, 210, 0.15);
+    border-color: rgba(0, 86, 210, 0.3);
+}
+
+.mini-chart-container {
+    margin-top: 20px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    animation: fadeIn 0.7s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 0.9;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+.animated-progress {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.course-progress-section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 86, 210, 0.15);
+}
+
+.course-progress-section .ant-typography {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.lesson-collapse {
+    border: none;
+}
+
+.lesson-collapse .ant-collapse-header {
+    padding: 12px 16px !important;
+    background: linear-gradient(135deg, rgba(250, 250, 250, 0.9) 0%, rgba(245, 245, 245, 0.9) 100%);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.lesson-collapse .ant-collapse-header:hover {
+    background: linear-gradient(135deg, rgba(0, 86, 210, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+    transform: translateX(4px);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.lesson-menu {
+    border: none;
+}
+
+.lesson-menu .ant-menu-item {
+    height: auto;
+    line-height: 1.5;
+    padding: 14px 20px !important;
+    margin: 4px 12px !important;
+    border-radius: 10px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInLeft 0.4s ease-out;
+    animation-fill-mode: both;
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.lesson-menu .ant-menu-item:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.lesson-menu .ant-menu-item:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.lesson-menu .ant-menu-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.lesson-menu .ant-menu-item:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.lesson-menu .ant-menu-item:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.lesson-menu .ant-menu-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, rgb(0, 86, 210) 0%, rgb(139, 92, 246) 100%);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.lesson-menu .ant-menu-item:hover {
+    background: linear-gradient(135deg, rgba(0, 86, 210, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%) !important;
+    transform: translateX(4px);
+    box-shadow: 0 2px 8px rgba(0, 86, 210, 0.1);
+}
+
+.lesson-menu .ant-menu-item:hover::before {
+    transform: scaleY(1);
+}
+
+.lesson-menu .ant-menu-item-selected {
+    background: linear-gradient(135deg, rgba(0, 86, 210, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%) !important;
+    border-left: 4px solid rgb(0, 86, 210);
+    box-shadow: 0 4px 12px rgba(0, 86, 210, 0.15);
+    transform: translateX(4px);
+}
+
+.lesson-menu .ant-menu-item-selected::before {
+    transform: scaleY(1);
+}
+
+.lesson-title {
+    white-space: normal;
+    word-break: break-word;
+}
+
+.sidebar-toggle {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Main Content */
+.learning-content {
+    flex: 1;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: calc(100vh - 64px);
+    position: relative;
+    z-index: 10 !important;
+    background: transparent;
+    overflow-x: visible;
+    overflow-y: auto;
+    display: block !important;
+    visibility: visible !important;
+}
+
+.ant-layout-sider-collapsed+.learning-content {
+    /* No additional styles needed as flex handles this */
+}
+
+/* Video Container */
+.video-container {
+    background: #000 !important;
+    width: calc(100% - 48px) !important;
+    max-width: calc(100% - 48px) !important;
+    height: 450px !important;
+    min-height: 450px !important;
+    max-height: 70vh;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    margin: 24px !important;
+    padding: 0;
+    position: relative !important;
+    animation: fadeInUp 0.6s ease-out;
+    box-sizing: border-box;
+    z-index: 20 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    flex-shrink: 0;
+}
+
+.video-container>video {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.video-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.video-player {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 400px !important;
+    max-height: 100% !important;
+    object-fit: contain;
+    position: relative;
+    z-index: 3 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.no-video {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    gap: 16px;
+    height: 300px;
+    width: 100%;
+    min-height: 300px;
+}
+
+/* Lesson Info */
+.lesson-info {
+    padding: 32px;
+    background: white;
+    margin: 0 24px 24px 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 0.5s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.lesson-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, rgb(0, 86, 210) 0%, rgb(139, 92, 246) 100%);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.lesson-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.lesson-header h4 {
+    margin: 0;
+}
+
+.complete-btn {
+    background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+    border: none;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(82, 196, 26, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.complete-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.complete-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(82, 196, 26, 0.4);
+}
+
+.complete-btn:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+.complete-btn:disabled {
+    background: #d9d9d9;
+    color: #999;
+    box-shadow: none;
+    transform: none;
+}
+
+.lesson-overview {
+    padding: 16px;
+    background: #fafafa;
+    border-radius: 8px;
+    min-height: 100px;
+}
+
+/* Comments */
+.comments-section {
+    padding: 16px 0;
+}
+
+.comment-input {
+    margin-bottom: 24px;
+}
+
+.comment-input textarea {
+    border-radius: 8px;
+}
+
+/* Notes Section */
+.notes-section {
+    padding: 16px 0;
+}
+
+.note-input-container {
+    margin-bottom: 16px;
+}
+
+.note-textarea {
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    transition: all 0.3s ease;
+}
+
+.note-textarea:focus {
+    border-color: rgb(0, 86, 210);
+    box-shadow: 0 0 0 2px rgba(0, 86, 210, 0.1);
+}
+
+.keyboard-shortcuts-hint {
+    padding: 12px;
+    background: linear-gradient(135deg, rgba(0, 86, 210, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+    border-radius: 8px;
+    margin-top: 16px;
+    border-left: 3px solid rgb(0, 86, 210);
+}
+
+/* Statistics Dashboard */
+.stats-dashboard {
+    margin-top: 24px;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.dashboard-stat-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 249, 250, 0.95) 100%);
+    border: 1px solid rgba(0, 86, 210, 0.1);
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeInUp 0.5s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, rgb(0, 86, 210) 0%, rgb(139, 92, 246) 100%);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.dashboard-stat-card:hover::before {
+    transform: scaleX(1);
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 32px rgba(0, 86, 210, 0.2);
+    border-color: rgba(0, 86, 210, 0.3);
+}
+
+.chart-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 249, 250, 0.95) 100%);
+    border: 1px solid rgba(0, 86, 210, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 86, 210, 0.08);
+    animation: fadeInUp 0.6s ease-out;
+    transition: all 0.3s ease;
+}
+
+.chart-card:hover {
+    box-shadow: 0 8px 28px rgba(0, 86, 210, 0.15);
+    transform: translateY(-2px);
+}
+
+.chart-header {
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(0, 86, 210, 0.1);
+}
+
+/* Video Controls */
+.video-controls-overlay {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+}
+
+.speed-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    background: white;
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 80px;
+    animation: slideDown 0.2s ease-out;
+}
+
+/* Mobile */
+.mobile-header {
+    display: none;
+    padding: 12px 16px;
+    background: white;
+    border-bottom: 1px solid #f0f0f0;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.mobile-only {
+    display: none;
+}
+
+.desktop-only {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .desktop-only {
+        display: none !important;
+    }
+
+    .mobile-only {
+        display: flex !important;
+    }
+
+    .learning-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .lesson-header {
+        flex-direction: column;
+    }
+
+    .complete-btn {
+        width: 100%;
+    }
+
+    .lesson-info {
+        padding: 16px;
+    }
+
+    .video-container {
+        max-height: 40vh;
+    }
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+.mobile-drawer .ant-drawer-body {
+    padding: 0;
+}

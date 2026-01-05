@@ -1,0 +1,50 @@
+.invoices-page {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card.success .ant-statistic-content-value {
+    color: #52c41a;
+}
+
+.stat-card.warning .ant-statistic-content-value {
+    color: #faad14;
+}
+
+.filter-card {
+    border-radius: 12px;
+}
+
+.ant-table {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+
+
+
+
+
